@@ -17,12 +17,12 @@ const CreatorStats = ({ userId }) => {
       try {
         // Fetch user data to get followers/following
         const userResponse = await axios.get(
-          `${import.meta.env.VITE_API_URL}/users/${userId}`
+          `${process.env.NEXT_PUBLIC_API_URL}/users/${userId}`
         )
         
         // Fetch user posts count
         const postsResponse = await axios.get(
-          `${import.meta.env.VITE_API_URL}/posts?author=${userId}`
+          `${process.env.NEXT_PUBLIC_API_URL}/posts?author=${userId}`
         )
 
         setStats({

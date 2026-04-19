@@ -18,7 +18,7 @@ const FollowersList = ({ userId, type = 'followers', isOpen, onClose }) => {
     try {
       const endpoint = type === 'followers' ? 'followers' : 'following'
       const response = await axios.get(
-        `${import.meta.env.VITE_API_URL}/users/${userId}/${endpoint}`
+        `${process.env.NEXT_PUBLIC_API_URL}/users/${userId}/${endpoint}`
       )
       setList(response.data[endpoint] || [])
     } catch (error) {

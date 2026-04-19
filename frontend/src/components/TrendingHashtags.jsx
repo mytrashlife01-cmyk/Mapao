@@ -13,7 +13,7 @@ const TrendingHashtags = ({ limit = 10 }) => {
   const fetchTrending = async () => {
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_URL}/hashtags/trending?limit=${limit}`
+        `${process.env.NEXT_PUBLIC_API_URL}/hashtags/trending?limit=${limit}`
       )
       setTrending(response.data.trending || [])
     } catch (error) {

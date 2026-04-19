@@ -32,7 +32,18 @@ const PORT = process.env.PORT || 5000;
 const server = http.createServer(app);
 const io = socketIo(server, {
   cors: {
-    origin: ['http://localhost:5173', 'http://localhost:5174', 'http://127.0.0.1:5173', 'http://127.0.0.1:5174'],
+    origin: (origin, callback) => {
+      if (!origin || process.env.NODE_ENV !== 'production') {
+        callback(null, true)
+        return
+      }
+      const isLocalOrigin = /^(https?:\/\/(localhost|127\.0\.0\.1|localhost\.local|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?)$/.test(origin)
+      if (isLocalOrigin) {
+        callback(null, true)
+      } else {
+        callback(new Error('Not allowed by CORS'))
+      }
+    },
     credentials: true
   }
 });
@@ -47,14 +58,12 @@ console.log('GOOGLE_CLIENT_SECRET length:', process.env.GOOGLE_CLIENT_SECRET?.le
 // Flexible CORS for development
 const corsOptions = {
   origin: (origin, callback) => {
-    const allowedOrigins = [
-      'http://localhost:5173',
-      'http://localhost:5174',
-      'http://127.0.0.1:5173',
-      'http://127.0.0.1:5174'
-    ]
-    
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || process.env.NODE_ENV !== 'production') {
+      callback(null, true)
+      return
+    }
+    const isLocalOrigin = /^(https?:\/\/(localhost|127\.0\.0\.1|localhost\.local|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?)$/.test(origin)
+    if (isLocalOrigin) {
       callback(null, true)
     } else {
       callback(new Error('Not allowed by CORS'))

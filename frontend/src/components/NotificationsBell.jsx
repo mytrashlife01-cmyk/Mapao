@@ -10,6 +10,24 @@ const NotificationsBell = () => {
   const [showDropdown, setShowDropdown] = useState(false)
   const [loading, setLoading] = useState(false)
 
+  const fetchNotifications = async () => {
+    try {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_API_URL}/notifications`,
+        {
+          headers: { Authorization: `Bearer ${token || localStorage.getItem('token') || sessionStorage.getItem('token')}` }
+        }
+      )
+
+      const fetchedNotifications = response.data.notifications || []
+      setNotifications(fetchedNotifications)
+      const unreadFromList = fetchedNotifications.filter((notif) => !notif.isRead).length
+      setUnreadCount(unreadFromList)
+    } catch (error) {
+      console.error('Error fetching notifications:', error)
+    }
+  }
+
   useEffect(() => {
     if (user && token) {
       fetchNotifications()
@@ -18,38 +36,22 @@ const NotificationsBell = () => {
     }
   }, [user, token])
 
-  const fetchNotifications = async () => {
-    try {
-      const response = await axios.get(
-        `${import.meta.env.VITE_API_URL}/notifications`,
-        {
-          headers: { Authorization: `Bearer ${token || localStorage.getItem('token') || sessionStorage.getItem('token')}` }
-        }
-      )
-
-      setNotifications(response.data.notifications)
-      setUnreadCount(response.data.unreadCount)
-    } catch (error) {
-      console.error('Error fetching notifications:', error)
-    }
-  }
-
   const markAsRead = async (notificationId) => {
     try {
       await axios.put(
-        `${import.meta.env.VITE_API_URL}/notifications/${notificationId}/read`,
+        `${process.env.NEXT_PUBLIC_API_URL}/notifications/${notificationId}/read`,
         {},
         {
           headers: { Authorization: `Bearer ${token || localStorage.getItem('token') || sessionStorage.getItem('token')}` }
         }
       )
 
-      setNotifications(
-        notifications.map(n =>
+      setNotifications((prevNotifications) =>
+        prevNotifications.map((n) =>
           n._id === notificationId ? { ...n, isRead: true } : n
         )
       )
-      setUnreadCount(Math.max(0, unreadCount - 1))
+      setUnreadCount((prevCount) => Math.max(0, prevCount - 1))
     } catch (error) {
       console.error('Error marking notification as read:', error)
     }
@@ -58,15 +60,14 @@ const NotificationsBell = () => {
   const markAllAsRead = async () => {
     try {
       await axios.put(
-        `${import.meta.env.VITE_API_URL}/notifications/read-all`,
+        `${process.env.NEXT_PUBLIC_API_URL}/notifications/read/all`,
         {},
         {
           headers: { Authorization: `Bearer ${token || localStorage.getItem('token') || sessionStorage.getItem('token')}` }
         }
       )
 
-      setNotifications(notifications.map(n => ({ ...n, isRead: true })))
-      setUnreadCount(0)
+      await fetchNotifications()
     } catch (error) {
       console.error('Error marking all as read:', error)
     }

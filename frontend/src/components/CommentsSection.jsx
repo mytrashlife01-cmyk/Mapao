@@ -22,7 +22,7 @@ const CommentsSection = ({ postId }) => {
   const fetchComments = async () => {
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_URL}/comments/${postId}`
+        `${process.env.NEXT_PUBLIC_API_URL}/comments/${postId}`
       )
       setComments(response.data)
     } catch (error) {
@@ -50,7 +50,7 @@ const CommentsSection = ({ postId }) => {
     setSubmitting(true)
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/comments`,
+        `${process.env.NEXT_PUBLIC_API_URL}/comments`,
         { postId, content: newComment },
         {
           headers: { Authorization: `Bearer ${token}` }
@@ -86,7 +86,7 @@ const CommentsSection = ({ postId }) => {
     setSubmitting(true)
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/comments`,
+        `${process.env.NEXT_PUBLIC_API_URL}/comments`,
         { postId, content: replyText, parentCommentId },
         {
           headers: { Authorization: `Bearer ${token}` }

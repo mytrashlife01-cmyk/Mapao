@@ -21,7 +21,7 @@ const LikeButton = ({ postId, initialLikes = 0, initialLiked = false, onLikeChan
     setIsLoading(true)
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/posts/${postId}/like`,
+        `${process.env.NEXT_PUBLIC_API_URL}/posts/${postId}/like`,
         {},
         {
           headers: { Authorization: `Bearer ${localStorage.getItem('token') || sessionStorage.getItem('token')}` }

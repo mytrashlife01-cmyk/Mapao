@@ -16,7 +16,7 @@ const AdminLayout = ({ children }) => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 text-slate-800 dark:text-slate-200">
       <Sidebar collapsed={collapsed} onToggle={toggleCollapsed} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
-      <div className={`transition-all duration-300 ${collapsed ? 'pl-20' : 'pl-64'} md:pl-64`}>
+      <div className="transition-all duration-300 md:pl-64 pl-0">
         <Header onMobileMenu={() => setMobileOpen(true)} />
         <main className="p-4 md:p-6 lg:p-8 space-y-4 glass-card">{children}</main>
       </div>

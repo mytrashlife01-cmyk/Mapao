@@ -28,7 +28,7 @@ const GlobalSearch = () => {
     setLoading(true)
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_URL}/search?query=${encodeURIComponent(query)}&type=all`
+        `${process.env.NEXT_PUBLIC_API_URL}/search?query=${encodeURIComponent(query)}&type=all`
       )
       setResults(response.data)
       setShowResults(true)

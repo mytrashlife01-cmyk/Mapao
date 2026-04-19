@@ -11,7 +11,7 @@ const MagicLinkButton = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL}/auth/magic-link`, { email });
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/auth/magic-link`, { email });
       setSent(true);
       toast.success('Magic link sent! Check your email.');
     } catch (err) {

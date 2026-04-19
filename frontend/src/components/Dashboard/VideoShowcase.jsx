@@ -26,8 +26,7 @@ const VideoShowcase = ({ videoUrl = 'https://www.youtube.com/embed/dQw4w9WgXcQ',
             <>
               {/* Video Thumbnail */}
               <div className="absolute inset-0 bg-gradient-to-br from-purple-600 via-pink-600 to-red-600 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-7xl mb-4 animate-bounce">▶️</div>
+                <div className="text-center px-4">
                   <h3 className="text-white text-2xl font-black mb-2">{title}</h3>
                   <p className="text-gray-200 text-sm">Click to watch demo video</p>
                 </div>

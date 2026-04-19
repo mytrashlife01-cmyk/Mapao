@@ -12,12 +12,14 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('token') || sessionStorage.getItem('token') || '')
   const [loading, setLoading] = useState(true)
 
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || process.env.VITE_API_URL || 'http://localhost:5000/api'
+  axios.defaults.baseURL = API_URL
 
   const fetchUser = useCallback(async (currentToken) => {
     try {
       console.log('🔍 Fetching user profile with token:', currentToken.substring(0, 20) + '...')
-      const response = await axios.get(`${API_URL}/auth/me`, {
+      console.log('🌐 fetchUser API URL:', API_URL)
+      const response = await axios.get('/auth/me', {
         headers: { Authorization: `Bearer ${currentToken}` }
       })
       console.log('📦 User profile response:', response.data)
@@ -27,8 +29,10 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('❌ Failed fetching user profile:', error.message)
       console.error('API URL:', API_URL)
+      console.error('Request config:', error.config)
       console.error('Response status:', error.response?.status)
       console.error('Response data:', error.response?.data)
+      console.error('Request error:', error.request)
       localStorage.removeItem('token')
       sessionStorage.removeItem('token')
       setUser(null)
@@ -64,7 +68,8 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password, remember = true) => {
     try {
       console.log('🔵 Attempting login with email:', email)
-      const response = await axios.post(`${API_URL}/auth/login`, { email, password })
+      console.log('🌐 login API URL:', API_URL)
+      const response = await axios.post('/auth/login', { email, password })
       console.log('✅ Login response received')
       
       const tokenValue = response.data.token
@@ -75,8 +80,12 @@ export const AuthProvider = ({ children }) => {
       toast.success('Login successful!')
       return true
     } catch (error) {
-      console.error('❌ Login error:', error)
+      console.error('❌ Login error:', error.message)
+      console.error('API URL:', API_URL)
+      console.error('Request config:', error.config)
+      console.error('Response status:', error.response?.status)
       console.error('Response data:', error.response?.data)
+      console.error('Request error:', error.request)
       toast.error(error.response?.data?.message || 'Login failed')
       return false
     }

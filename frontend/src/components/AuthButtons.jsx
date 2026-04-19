@@ -6,22 +6,22 @@ const providers = [
   // {
   //   name: 'Google',
   //   className: 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50',
-  //   icon: <FaGoogle className="text-red-500" />, url: `${import.meta.env.VITE_API_URL}/auth/google`
+  //   icon: <FaGoogle className="text-red-500" />, url: `${process.env.NEXT_PUBLIC_API_URL}/auth/google`
   // },
   // {
   //   name: 'GitHub',
   //   className: 'bg-gray-900 text-white hover:bg-gray-800',
-  //   icon: <FaGithub />, url: `${import.meta.env.VITE_API_URL}/auth/github`
+  //   icon: <FaGithub />, url: `${process.env.NEXT_PUBLIC_API_URL}/auth/github`
   // },
   // {
   //   name: 'Twitter',
   //   className: 'bg-blue-500 text-white hover:bg-blue-600',
-  //   icon: <FaTwitter />, url: `${import.meta.env.VITE_API_URL}/auth/twitter`
+  //   icon: <FaTwitter />, url: `${process.env.NEXT_PUBLIC_API_URL}/auth/twitter`
   // },
   // {
   //   name: 'Apple',
   //   className: 'bg-black text-white hover:bg-gray-900',
-  //   icon: <FaApple />, url: `${import.meta.env.VITE_API_URL}/auth/apple`
+  //   icon: <FaApple />, url: `${process.env.NEXT_PUBLIC_API_URL}/auth/apple`
   // }
 ];
 

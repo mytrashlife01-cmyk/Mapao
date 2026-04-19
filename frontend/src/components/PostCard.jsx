@@ -21,7 +21,7 @@ const PostCard = ({ post }) => {
 
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/posts/${post._id}/like`,
+        `${process.env.NEXT_PUBLIC_API_URL}/posts/${post._id}/like`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -45,14 +45,14 @@ const PostCard = ({ post }) => {
     try {
       if (saved) {
         await axios.delete(
-          `${import.meta.env.VITE_API_URL}/bookmarks/${post._id}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/bookmarks/${post._id}`,
           { headers: { Authorization: `Bearer ${token}` } }
         )
         setSaved(false)
         toast.success('Removed from saves')
       } else {
         await axios.post(
-          `${import.meta.env.VITE_API_URL}/bookmarks/${post._id}`,
+          `${process.env.NEXT_PUBLIC_API_URL}/bookmarks/${post._id}`,
           {},
           { headers: { Authorization: `Bearer ${token}` } }
         )
@@ -65,14 +65,16 @@ const PostCard = ({ post }) => {
     }
   }
 
+  const imageSrc = post.featuredImage || post.image || 'https://via.placeholder.com/800x450?text=No+Image'
+
   return (
     <Link to={`/post/${post._id}`} className="block">
       <div className="card animate-fadeInUp hover:shadow-xl group h-full flex flex-col">
         {/* Image Section */}
-        {post.image && (
+        {imageSrc && (
           <div className="relative overflow-hidden bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800 aspect-video rounded-12px mb-4">
             <img 
-              src={post.image} 
+              src={imageSrc} 
               alt={post.title} 
               className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
             />

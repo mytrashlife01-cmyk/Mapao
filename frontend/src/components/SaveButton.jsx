@@ -23,7 +23,7 @@ const SaveButton = ({ postId, initialSaved = false, onSaveChange }) => {
       const method = endpoint === 'delete' ? axios.delete : axios.post
 
       const response = await method(
-        `${import.meta.env.VITE_API_URL}/bookmarks/${postId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/bookmarks/${postId}`,
         {},
         {
           headers: { Authorization: `Bearer ${localStorage.getItem('token') || sessionStorage.getItem('token')}` }

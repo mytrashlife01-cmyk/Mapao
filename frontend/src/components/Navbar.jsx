@@ -1,11 +1,27 @@
+import { useState, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { useTheme } from '../context/ThemeContext'
 import NotificationsBell from './NotificationsBell'
 import { CATEGORIES } from '../constants/categories'
 
 const Navbar = () => {
   const { user, logout } = useAuth()
+  const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
+  const [openMenu, setOpenMenu] = useState(null)
+  const closeTimer = useRef(null)
+
+  const openDropdown = (menu) => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current)
+    }
+    setOpenMenu(menu)
+  }
+
+  const closeDropdown = () => {
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 150)
+  }
 
   const handleLogout = () => {
     logout()
@@ -38,9 +54,9 @@ const Navbar = () => {
 
           {/* Navigation Items */}
           <div className="hidden sm:flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
-            <div className="group relative">
+            <div className="relative" onMouseEnter={() => openDropdown('explore')} onMouseLeave={closeDropdown}>
               <button className="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Explore ▾</button>
-              <div className="hidden group-hover:block absolute left-0 mt-1 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 z-40 p-3 animate-fadeIn">
+              <div className={`${openMenu === 'explore' ? 'block' : 'hidden'} absolute left-0 mt-1 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 z-40 p-3 animate-fadeIn`}>
                 <Link to="/explore" className="block px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white hover:bg-purple-50 dark:hover:bg-purple-900/30 rounded-lg transition">
                   📈 Popular
                   <p className="text-xs font-normal text-slate-500 dark:text-slate-400 mt-1">Trending posts and top creators</p>
@@ -63,9 +79,9 @@ const Navbar = () => {
                 </div>
               </div>
             </div>
-            <div className="group relative">
+            <div className="relative" onMouseEnter={() => openDropdown('hireTalent')} onMouseLeave={closeDropdown}>
               <button className="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Hire Talent ▾</button>
-              <div className="hidden group-hover:block absolute left-0 mt-1 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 z-40 p-3 animate-fadeIn">
+              <div className={`${openMenu === 'hireTalent' ? 'block' : 'hidden'} absolute left-0 mt-1 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 z-40 p-3 animate-fadeIn`}>
                 <Link to="/hire" className="block px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white hover:bg-purple-50 dark:hover:bg-purple-900/30 rounded-lg transition">
                   💼 Hire Talent Hub
                   <p className="text-xs font-normal text-slate-500 dark:text-slate-400 mt-1">Browse all hiring options</p>
@@ -89,9 +105,9 @@ const Navbar = () => {
                 </Link>
               </div>
             </div>
-            <div className="group relative">
+            <div className="relative" onMouseEnter={() => openDropdown('community')} onMouseLeave={closeDropdown}>
               <button className="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Community ▾</button>
-              <div className="hidden group-hover:block absolute left-0 mt-1 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 z-40 p-3 animate-fadeIn">
+              <div className={`${openMenu === 'community' ? 'block' : 'hidden'} absolute left-0 mt-1 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 z-40 p-3 animate-fadeIn`}>
                 <Link to="/community/forums" className="block px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white hover:bg-purple-50 dark:hover:bg-purple-900/30 rounded-lg transition">
                   💬 Forums
                   <p className="text-xs font-normal text-slate-500 dark:text-slate-400 mt-1">Connect and discuss inspiration</p>
@@ -110,9 +126,9 @@ const Navbar = () => {
                 </Link>
               </div>
             </div>
-            <div className="group relative">
+            <div className="relative" onMouseEnter={() => openDropdown('getHired')} onMouseLeave={closeDropdown}>
               <button className="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">Get Hired ▾</button>
-              <div className="hidden group-hover:block absolute left-0 mt-1 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 z-40 p-3 animate-fadeIn">
+              <div className={`${openMenu === 'getHired' ? 'block' : 'hidden'} absolute left-0 mt-1 w-56 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl border border-slate-200 dark:border-slate-700 z-40 p-3 animate-fadeIn`}>
                 <Link to="/opportunities/briefs" className="block px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white hover:bg-purple-50 dark:hover:bg-purple-900/30 rounded-lg transition">
                   📋 Browse Opportunities
                   <p className="text-xs font-normal text-slate-500 dark:text-slate-400 mt-1">Discover agencies and clients</p>
@@ -143,17 +159,24 @@ const Navbar = () => {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3">
+            <button
+              onClick={toggleTheme}
+              className="rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              aria-label="Toggle dark mode"
+            >
+              {theme === 'dark' ? '🌙' : '☀️'}
+            </button>
             {user ? (
               <>
                 <NotificationsBell />
                 <Link to="/create-post" className="btn-brand text-sm px-4 py-2">✨ Add Post</Link>
-                <div className="relative group">
+                <div className="relative" onMouseEnter={() => openDropdown('userMenu')} onMouseLeave={closeDropdown}>
                   <img
                     src={user.avatar}
                     alt={user.name}
                     className="w-10 h-10 rounded-full object-cover border-2 border-purple-200 dark:border-purple-800 hover:border-purple-400 transition cursor-pointer"
                   />
-                  <div className="absolute right-0 top-12 hidden group-hover:block w-52 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl z-50 overflow-hidden animate-fadeIn">
+                  <div className={`${openMenu === 'userMenu' ? 'block' : 'hidden'} absolute right-0 top-12 w-52 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl z-50 overflow-hidden animate-fadeIn`}>
                     <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-700 bg-gradient-to-r from-purple-50 to-red-50 dark:from-purple-900/20 dark:to-red-900/20">
                       <p className="text-sm font-semibold text-slate-900 dark:text-white">{user.name}</p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">@{user.username || user.name}</p>

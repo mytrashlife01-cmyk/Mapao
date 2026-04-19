@@ -13,7 +13,7 @@ const UserRecommendations = ({ limit = 5 }) => {
   const fetchRecommendations = async () => {
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_URL}/posts/recommendations/users?limit=${limit}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/posts/recommendations/users?limit=${limit}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token') || sessionStorage.getItem('token')}`

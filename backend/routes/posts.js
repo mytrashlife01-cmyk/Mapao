@@ -124,7 +124,9 @@ router.put('/:id', protect, async (req, res, next) => {
   try {
     const post = await Post.findById(req.params.id)
     if (!post) return res.status(404).json({ message: 'Post not found' })
-    if (post.author.toString() !== req.user._id.toString()) return res.status(403).json({ message: 'Not authorized' })
+    if (post.author.toString() !== req.user._id.toString() && !req.user.isAdmin) {
+      return res.status(403).json({ message: 'Not authorized' })
+    }
 
     const { title, content, featuredImage, images, tags, privacy, category } = req.body
     post.title = title || post.title
@@ -148,7 +150,9 @@ router.delete('/:id', protect, async (req, res, next) => {
   try {
     const post = await Post.findById(req.params.id)
     if (!post) return res.status(404).json({ message: 'Post not found' })
-    if (post.author.toString() !== req.user._id.toString()) return res.status(403).json({ message: 'Not authorized' })
+    if (post.author.toString() !== req.user._id.toString() && !req.user.isAdmin) {
+      return res.status(403).json({ message: 'Not authorized' })
+    }
 
     await post.remove()
     res.json({ message: 'Post deleted' })
@@ -317,7 +321,9 @@ router.post('/:id/publish', protect, async (req, res, next) => {
   try {
     const post = await Post.findById(req.params.id)
     if (!post) return res.status(404).json({ message: 'Post not found' })
-    if (post.author.toString() !== req.user._id.toString()) return res.status(403).json({ message: 'Not authorized' })
+    if (post.author.toString() !== req.user._id.toString() && !req.user.isAdmin) {
+      return res.status(403).json({ message: 'Not authorized' })
+    }
 
     post.isDraft = false
     post.hashtags = extractHashtags(post.content)
